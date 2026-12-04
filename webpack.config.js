@@ -54,7 +54,10 @@ Encore
 
     // enables Sass/SCSS support
     .enableSassLoader()
-    .configureCssLoader(options => options.modules = true)
+    .configureCssLoader(options => {
+        // css-loader 7 (Encore 6) : sans namedExport false, `import styles from` ne donne plus rien
+        options.modules = { auto: () => true, namedExport: false, exportLocalsConvention: "as-is" };
+    })
     .enablePostCssLoader()
 
     // uncomment if you use TypeScript
