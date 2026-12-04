@@ -8,7 +8,7 @@ class Cerfa12100_03 extends Cerfa
     public function __construct(Usager $usager)
     {
         parent::__construct($usager);
-        $this->pdf->setSourceFile('files/12100_03.pdf');
+        $this->pdf->setSourceFile(__DIR__ . '/../../public/files/12100_03.pdf');
         $this->p1 = $this->pdf->importPage(1);
         $this->p2 = $this->pdf->importPage(2);
 
